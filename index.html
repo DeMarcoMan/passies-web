@@ -22,20 +22,20 @@
   <meta name="theme-color" content="#DC2626">
 
   <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
+    Lay the app out underneath the parts of the screen that the device
+    obstructs (notch / Dynamic Island, rounded corners, home indicator). Only
+    with viewport-fit=cover does iOS report those insets to the page, so that
+    `SafeArea` and `MediaQuery.paddingOf` keep the content clear; without it
+    they report 0 while iOS (from the home screen) still draws the page under
+    the home indicator. See docs/web.md.
   -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <!-- From the home screen: the app bar runs up behind the status bar (white
+       text), like on Android; the top inset comes from viewport-fit=cover. -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Passies">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
